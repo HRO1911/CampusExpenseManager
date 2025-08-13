@@ -14,7 +14,7 @@ public class BudgetSettingsHelper {
         sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
     
-    // Bật/tắt thông báo
+
     public void setNotificationsEnabled(boolean enabled) {
         sharedPreferences.edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply();
     }
@@ -23,11 +23,11 @@ public class BudgetSettingsHelper {
         return sharedPreferences.getBoolean(KEY_NOTIFICATIONS_ENABLED, true); // mặc định bật
     }
     
-    // Điều chỉnh ngưỡng cảnh báo (0.5 = 50%, 0.8 = 80%, 1.0 = 100%)
+
     public void setWarningThreshold(double threshold) {
         sharedPreferences.edit().putFloat(KEY_WARNING_THRESHOLD, (float) threshold).apply();
     }
-    
+
     public double getWarningThreshold() {
         return sharedPreferences.getFloat(KEY_WARNING_THRESHOLD, 0.8f); // mặc định 80%
     }

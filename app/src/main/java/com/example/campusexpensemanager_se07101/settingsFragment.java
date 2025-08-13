@@ -83,19 +83,19 @@ public class settingsFragment extends Fragment {
     }
 
     private void setupListeners() {
-        // Switch thông báo
+
         switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
             settingsHelper.setNotificationsEnabled(isChecked);
             String message = isChecked ? getString(R.string.settings_notifications_enabled_toast) : getString(R.string.settings_notifications_disabled_toast);
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
         });
 
-        // SeekBar ngưỡng cảnh báo
+
         seekBarThreshold.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if (fromUser) {
-                    double threshold = 0.5 + (progress / 100.0); // Chuyển từ 0-50 thành 0.5-1.0
+                    double threshold = 0.5 + (progress / 100.0);
                     settingsHelper.setWarningThreshold(threshold);
                     updateThresholdText(threshold);
                 }

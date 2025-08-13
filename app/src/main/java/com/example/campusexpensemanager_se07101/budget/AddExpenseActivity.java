@@ -126,9 +126,8 @@ public class AddExpenseActivity extends AppCompatActivity {
             return;
         }
 
-        // ✅ Kiểm tra ngân sách trước khi lưu
+
         budgetAlertHelper.checkBudgetWithCallback(userId, selectedCategory, amount, () -> {
-            // Callback này sẽ chạy sau khi user đóng dialog
             saveExpenseToDatabase(name, amount, desc);
         });
     }

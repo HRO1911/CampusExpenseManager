@@ -38,12 +38,12 @@ public class BudgetAlertHelper {
         double warningThreshold = settingsHelper.getWarningThreshold();
 
         if (percentage >= 1.0) {
-            // Vượt quá ngân sách
+
             showAlert("🚨 Budget Exceeded!",
                 "Category " + category + " has exceeded the budget of " +
                 String.format("%.0f", budget) + "đ", null);
         } else if (percentage >= warningThreshold) {
-            // Gần ngưỡng ngân sách
+
             showAlert("⚠️ Budget Warning",
                 "Category " + category + " has used " +
                 String.format("%.1f", percentage * 100) + "% of budget", null);
@@ -67,16 +67,16 @@ public class BudgetAlertHelper {
         double totalAfterExpense = totalExpenses + amount;
         double percentage = totalAfterExpense / budget;
 
-        // Lấy ngưỡng cảnh báo từ cài đặt
+
         double warningThreshold = settingsHelper.getWarningThreshold();
 
         if (percentage >= 1.0) {
-            // Vượt quá ngân sách
+
             showAlert("🚨 Budget Exceeded!",
                 "Category " + category + " has exceeded the budget of " +
                 String.format("%.0f", budget) + "đ", onDialogDismissed);
         } else if (percentage >= warningThreshold) {
-            // Gần ngưỡng ngân sách
+
             showAlert("⚠️ Budget Warning",
                 "Category " + category + " has used " +
                 String.format("%.1f", percentage * 100) + "% of budget", onDialogDismissed);
@@ -94,7 +94,7 @@ public class BudgetAlertHelper {
                        onDialogDismissed.run();
                    }
                })
-               .setCancelable(false); // Không cho phép đóng dialog bằng cách chạm bên ngoài
+               .setCancelable(false);
         
         AlertDialog dialog = builder.create();
         dialog.show();
